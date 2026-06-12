@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design Your Custom Dining Set — Solid Wood Dining Co.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,420;9..144,520;9..144,640&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --parchment:#f6f1e7;
+  --bone:#fcfaf5;
+  --bone2:#f3ede1;
+  --ink:#2a211a;
+  --ink2:#6b5d4e;
+  --ink3:#9a8b78;
+  --saddle:#8a5a2e;
+  --saddle-d:#6d4521;
+  --olive:#66704d;
+  --olive-d:#4d5639;
+  --clay-bg:#f1e0cf;
+  --clay-tx:#7c4a22;
+  --line:#e4dac8;
+  --line2:#d6c9b2;
+  --shadow:0 1px 2px rgba(42,33,26,.05),0 8px 28px rgba(42,33,26,.07);
+  --r-s:8px; --r-m:12px; --r-l:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Archivo',system-ui,sans-serif;
+  background:var(--parchment);
+  color:var(--ink);
+  font-size:15px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid var(--saddle);outline-offset:2px;border-radius:4px}
+img,svg{display:block}
+.serif{font-family:'Fraunces',serif}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+
+/* ── Announce + header ─────────────────────────── */
+.announce{background:var(--ink);color:#efe6d6;text-align:center;font-size:12.5px;letter-spacing:.04em;padding:9px 16px}
+.announce b{color:#e8c894;font-weight:600}
+header.site{
+  background:var(--bone);border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:60;
+}
+.site-inner{max-width:1480px;margin:0 auto;padding:14px 32px;display:flex;align-items:center;gap:40px}
+.wordmark{font-family:'Fraunces',serif;font-weight:640;font-size:21px;letter-spacing:.01em;white-space:nowrap}
+.wordmark small{display:block;font-family:'Archivo';font-weight:600;font-size:9.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--saddle);margin-top:1px}
+nav.main{display:flex;gap:26px;flex:1}
+nav.main a{text-decoration:none;color:var(--ink2);font-size:13.5px;font-weight:500;letter-spacing:.02em}
+nav.main a:hover{color:var(--ink)}
+.cart-btn{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;border:1px solid var(--line2);border-radius:99px;padding:8px 16px;background:var(--bone)}
+.cart-btn:hover{border-color:var(--ink2)}
+.cart-count{background:var(--saddle);color:#fff;font-size:11px;min-width:18px;height:18px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px}
+
+/* ── Trust strip ───────────────────────────────── */
+.trust{max-width:1480px;margin:0 auto;padding:14px 32px;display:flex;gap:10px 28px;flex-wrap:wrap;justify-content:center;border-bottom:1px solid var(--line)}
+.trust span{font-size:12px;font-weight:500;letter-spacing:.05em;color:var(--ink2);display:flex;align-items:center;gap:7px}
+.trust i{width:5px;height:5px;border-radius:50%;background:var(--saddle);display:inline-block}
+
+/* ── Layout grid ───────────────────────────────── */
+.wrap{max-width:1480px;margin:0 auto;padding:26px 32px 80px}
+.crumb{font-size:12px;color:var(--ink3);margin-bottom:10px}
+.crumb a{color:var(--ink3);text-decoration:none}
+.crumb a:hover{color:var(--saddle)}
+.page-head h1{font-family:'Fraunces',serif;font-weight:520;font-size:clamp(26px,3vw,38px);letter-spacing:-.01em;line-height:1.12}
+.page-head p{color:var(--ink2);margin-top:6px;max-width:640px}
+.grid{display:grid;grid-template-columns:minmax(0,7.2fr) minmax(0,5.4fr);gap:34px;margin-top:24px;align-items:start}
+
+/* ── Stage (left) ──────────────────────────────── */
+.stage-col{position:sticky;top:96px}
+.stage-card{background:var(--bone);border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden;box-shadow:var(--shadow);position:relative}
+.stage-badge{position:absolute;top:18px;left:18px;z-index:5;background:var(--bone);border:1px solid var(--line);padding:8px 14px;border-radius:8px;font-family:'Fraunces',serif;font-weight:600;font-size:14.5px;box-shadow:0 2px 8px rgba(42,33,26,.08)}
+.stage-step-tag{position:absolute;top:18px;right:18px;z-index:5;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);background:rgba(252,250,245,.85);backdrop-filter:blur(2px);border:1px solid var(--line);padding:6px 12px;border-radius:99px}
+#stageSvg{width:100%;height:auto;background:var(--bone2)}
+#stageZoom{transition:transform .55s cubic-bezier(.4,.1,.2,1)}
+.set-pill{position:absolute;z-index:5;bottom:86px;left:50%;transform:translateX(-50%);background:rgba(42,33,26,.85);color:#f3ead9;font-size:12px;font-weight:600;letter-spacing:.06em;padding:7px 14px;border-radius:99px;display:none}
+.stage-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-top:1px solid var(--line);background:var(--bone);flex-wrap:wrap}
+.view-chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:12px;font-weight:600;padding:7px 13px;border-radius:99px;border:1px solid var(--line2);color:var(--ink2);background:var(--bone)}
+.chip:hover{border-color:var(--ink2);color:var(--ink)}
+.chip.on{background:var(--ink);color:#f3ead9;border-color:var(--ink)}
+.stage-note{font-size:11.5px;color:var(--ink3)}
+
+/* finish macro overlay */
+#finishMacro{position:absolute;inset:0;z-index:8;background:var(--bone2);display:none;flex-direction:column}
+#finishMacro.show{display:flex}
+#macroSvg{flex:1;width:100%;height:100%}
+.macro-bar{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:var(--bone);border-top:1px solid var(--line)}
+.macro-bar .nm{font-family:'Fraunces',serif;font-weight:600;font-size:16px}
+.macro-bar .sp{font-size:12px;color:var(--ink2)}
+.macro-close{font-size:12px;font-weight:600;border:1px solid var(--line2);border-radius:99px;padding:7px 14px}
+
+/* edge inset */
+.edge-inset{margin-top:14px;background:var(--bone);border:1px solid var(--line);border-radius:var(--r-m);padding:14px 16px;display:flex;align-items:center;gap:16px;box-shadow:var(--shadow)}
+.edge-inset svg{flex:none;border:1px solid var(--line);border-radius:8px;background:var(--bone2)}
+.edge-inset .t1{font-weight:600;font-size:13.5px}
+.edge-inset .t2{font-size:12px;color:var(--ink2);margin-top:2px;line-height:1.45}
+
+/* ── Panel (right) ─────────────────────────────── */
+.panel{min-width:0}
+.savings{background:var(--clay-bg);color:var(--clay-tx);border-radius:var(--r-s);padding:11px 16px;font-size:13px;font-weight:600;letter-spacing:.01em;margin-bottom:16px}
+.tabs{display:flex;border-bottom:2px solid var(--line);margin-bottom:22px}
+.tab{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:12px 4px;font-size:13.5px;font-weight:600;color:var(--ink3);position:relative;letter-spacing:.01em}
+.tab:hover{color:var(--ink2)}
+.tab.on{color:var(--ink)}
+.tab.on::after{content:'';position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--saddle)}
+.tab .tick{width:17px;height:17px;border-radius:50%;background:var(--olive);color:#fff;display:none;align-items:center;justify-content:center;font-size:10px}
+.tab.done .tick{display:inline-flex}
+
+.step{display:none}
+.step.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sect{background:var(--bone);border:1px solid var(--line);border-radius:var(--r-m);padding:20px;margin-bottom:14px}
+.sect-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:13px}
+.sect-head h3{font-family:'Fraunces',serif;font-weight:600;font-size:17px}
+.sect-head .sel{font-size:12.5px;color:var(--ink2)}
+.sect-head .sel b{color:var(--ink);font-weight:600}
+.sect-head a{font-size:12px;color:var(--saddle);font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;cursor:pointer}
+
+/* pills */
+.pills{display:flex;flex-wrap:wrap;gap:9px}
+.pill{border:1px solid var(--line2);border-radius:10px;padding:9px 15px;font-size:13px;font-weight:500;background:var(--bone);display:flex;align-items:center;gap:8px;color:var(--ink2);position:relative}
+.pill:hover{border-color:var(--ink2);color:var(--ink)}
+.pill.on{border-color:var(--ink);color:var(--ink);background:#f8f3e9;box-shadow:inset 0 0 0 1px var(--ink)}
+.pill.on::before{content:'✓';font-size:11px;color:var(--olive-d);font-weight:700}
+.pill.off{opacity:.42;text-decoration:line-through;pointer-events:none}
+.pill .sub{font-size:11px;color:var(--ink3);font-weight:500}
+.pill.on .sub{color:var(--ink2)}
+.pill svg{flex:none}
+
+/* shape pills get a mini glyph */
+.shape-glyph{width:30px;height:18px;border:1.5px solid currentColor;opacity:.75}
+.g-rect{border-radius:2px}.g-square{width:18px;border-radius:2px}
+.g-round{width:18px;border-radius:50%}.g-oval{border-radius:50%}
+.g-boat{border-radius:9px/4px}.g-racetrack{border-radius:9px}
+
+/* toggle row */
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:14px;border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin-top:12px;background:#faf6ed}
+.toggle-row .tt{font-size:13px;font-weight:600}
+.toggle-row .ts{font-size:11.5px;color:var(--ink2);margin-top:1px}
+.switch{width:42px;height:24px;border-radius:99px;background:var(--line2);position:relative;flex:none;transition:background .2s}
+.switch::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.switch.on{background:var(--olive)}
+.switch.on::after{transform:translateX(18px)}
+
+/* swatches */
+.swatches{display:flex;flex-wrap:wrap;gap:10px}
+.sw{width:38px;height:38px;border-radius:50%;border:1px solid rgba(42,33,26,.18);position:relative;flex:none;transition:transform .12s}
+.sw:hover{transform:scale(1.1)}
+.sw.on{box-shadow:0 0 0 2.5px var(--bone),0 0 0 4.5px var(--ink)}
+.sw.on::after{content:'✓';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.sw.off{opacity:.28;pointer-events:none}
+.sw.off::before{content:'';position:absolute;left:-3px;right:-3px;top:50%;height:1.5px;background:var(--ink2);transform:rotate(-45deg)}
+.sw .pop{position:absolute;top:-4px;right:-4px;width:13px;height:13px;border-radius:50%;background:var(--olive);border:2px solid var(--bone)}
+.sw-note{font-size:11.5px;color:var(--ink3);margin-top:10px}
+
+/* edge mini cards */
+.edges{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:9px}
+.edge-card{border:1px solid var(--line2);border-radius:10px;padding:10px 8px 9px;text-align:center;background:var(--bone)}
+.edge-card:hover{border-color:var(--ink2)}
+.edge-card.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:#f8f3e9}
+.edge-card svg{margin:0 auto 7px}
+.edge-card .en{font-size:12px;font-weight:600}
+.edge-card .ep{font-size:11px;color:var(--ink3);margin-top:1px}
+
+/* chair style cards */
+.styles{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.style-card{border:1px solid var(--line2);border-radius:12px;padding:12px 8px 10px;text-align:center;background:var(--bone)}
+.style-card:hover{border-color:var(--ink2)}
+.style-card.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:#f8f3e9}
+.style-card svg{margin:0 auto 8px}
+.style-card .sn{font-size:12.5px;font-weight:600}
+.style-card .spr{font-size:11.5px;color:var(--ink3);margin-top:1px}
+
+/* qty stepper */
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line2);border-radius:10px;overflow:hidden}
+.qty button{width:40px;height:40px;font-size:18px;color:var(--ink2);background:var(--bone)}
+.qty button:hover{background:var(--bone2);color:var(--ink)}
+.qty .qv{width:48px;text-align:center;font-weight:700;font-size:15px}
+
+/* match button */
+.match-btn{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;border:1px dashed var(--saddle);color:var(--saddle);border-radius:99px;padding:8px 15px;background:#faf3e8}
+.match-btn:hover{background:#f4e8d6}
+.match-btn.is-matched{border-style:solid;background:#eef0e6;border-color:var(--olive);color:var(--olive-d)}
+
+/* nav buttons */
+.step-nav{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:20px;flex-wrap:wrap}
+.btn-back{font-size:13px;font-weight:600;color:var(--ink2);display:inline-flex;align-items:center;gap:7px;padding:10px 4px}
+.btn-back:hover{color:var(--ink)}
+.btn-next{background:var(--ink);color:#f6efe2;font-size:14px;font-weight:600;letter-spacing:.02em;border-radius:12px;padding:16px 28px;display:inline-flex;align-items:center;gap:10px;transition:background .15s,transform .1s}
+.btn-next:hover{background:#3d3226}
+.btn-next:active{transform:translateY(1px)}
+.btn-skip{font-size:13px;font-weight:600;color:var(--ink2);text-decoration:underline;text-underline-offset:3px;padding:10px 4px}
+.btn-skip:hover{color:var(--ink)}
+
+/* bench cards */
+.bench-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bench-card{border:1px solid var(--line2);border-radius:12px;padding:16px 12px 13px;text-align:center;background:var(--bone)}
+.bench-card:hover{border-color:var(--ink2)}
+.bench-card.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:#f8f3e9}
+.bench-card svg{margin:0 auto 10px}
+.bench-card .bn{font-size:13.5px;font-weight:600}
+.bench-card .bp{font-size:12px;color:var(--ink3);margin-top:2px}
+.note-quiet{font-size:12px;color:var(--ink3);margin-top:12px;line-height:1.5}
+
+/* ── Your Set summary ──────────────────────────── */
+.summary{background:var(--bone);border:1px solid var(--line);border-radius:var(--r-m);padding:20px;margin-top:18px;box-shadow:var(--shadow)}
+.summary h3{font-family:'Fraunces',serif;font-weight:600;font-size:18px;margin-bottom:14px}
+.sum-row{display:flex;align-items:flex-start;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.sum-thumb{width:40px;height:40px;border-radius:8px;flex:none;border:1px solid rgba(42,33,26,.15)}
+.sum-body{flex:1;min-width:0}
+.sum-body .n{font-size:13.5px;font-weight:600}
+.sum-body .d{font-size:12px;color:var(--ink2);margin-top:2px;line-height:1.45}
+.sum-side{text-align:right;flex:none}
+.sum-side .p{font-size:13.5px;font-weight:700}
+.sum-side button{font-size:11.5px;color:var(--saddle);font-weight:600;text-decoration:underline;text-underline-offset:2px;margin-top:3px}
+.sum-line{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;color:var(--ink2)}
+.sum-line.save{color:var(--olive-d);font-weight:600}
+.sum-line.total{font-size:16px;font-weight:700;color:var(--ink);border-top:1px solid var(--line);margin-top:6px;padding-top:13px}
+.sum-line.total .serif{font-size:20px}
+.ship-box{background:#f6f0e3;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:12px}
+.ship-box .st{font-size:12.5px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.ship-box .st b{color:var(--olive-d)}
+.ship-bar{height:6px;background:var(--line);border-radius:3px;margin-top:9px;overflow:hidden}
+.ship-bar i{display:block;height:100%;background:var(--olive);border-radius:3px;transition:width .4s ease}
+.ship-box .sn{font-size:11.5px;color:var(--ink2);margin-top:7px}
+
+/* ── Footer ────────────────────────────────────── */
+footer.site{border-top:1px solid var(--line);margin-top:30px;background:var(--bone)}
+.foot-inner{max-width:1480px;margin:0 auto;padding:30px 32px;display:flex;flex-wrap:wrap;gap:14px 36px;align-items:center;justify-content:space-between}
+.foot-vals{display:flex;flex-wrap:wrap;gap:8px 26px}
+.foot-vals span{font-size:12px;color:var(--ink2);font-weight:500;display:flex;align-items:center;gap:7px}
+.foot-vals i{width:5px;height:5px;border-radius:50%;background:var(--saddle)}
+.foot-credit{font-size:11.5px;color:var(--ink3)}
+.foot-credit b{color:var(--ink2)}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);background:var(--ink);color:#f3ead9;font-size:13px;font-weight:500;padding:13px 22px;border-radius:12px;box-shadow:0 10px 30px rgba(42,33,26,.3);opacity:0;pointer-events:none;transition:all .3s ease;z-index:99;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1120px){
+  .grid{grid-template-columns:1fr}
+  .stage-col{position:static}
+  nav.main{display:none}
+}
+@media (max-width:640px){
+  .site-inner,.wrap,.foot-inner,.trust{padding-left:18px;padding-right:18px}
+  .tab{font-size:12px}
+  .bench-cards{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="announce">Free white-glove delivery on orders over $5,000 &nbsp;·&nbsp; <b>Handcrafted to order in Ohio Amish Country</b> &nbsp;·&nbsp; Ships blanket-wrapped, zero packaging waste</div>
+
+<header class="site">
+  <div class="site-inner">
+    <div class="wordmark">Solid Wood Dining Co.<small>Amish-made custom dining</small></div>
+    <nav class="main" aria-label="Main">
+      <a href="#">Dining Tables</a><a href="#">Chairs</a><a href="#">Benches</a><a href="#">Wood &amp; Stain Guide</a><a href="#">Our Craft</a>
+    </nav>
+    <button class="cart-btn" id="cartBtn" aria-label="Cart">Cart <span class="cart-count" id="cartCount">0</span></button>
+  </div>
+</header>
+
+<div class="trust">
+  <span><i></i>Amish handcrafted</span>
+  <span><i></i>Made in America</span>
+  <span><i></i>Heirloom quality, built by hand not machine</span>
+  <span><i></i>Timeless styles</span>
+  <span><i></i>Blanket-wrapped, zero-waste delivery</span>
+</div>
+
+<main class="wrap">
+  <div class="crumb"><a href="#">Home</a> / <a href="#">Dining</a> / Design your set</div>
+  <div class="page-head">
+    <h1>Design your custom dining set</h1>
+    <p>Three simple steps: build your table, build your chairs, then see them together as a set. Every piece is made to your exact order by Amish craftsmen.</p>
+  </div>
+
+  <div class="grid">
+
+    <!-- ════════ STAGE ════════ -->
+    <div class="stage-col">
+      <div class="stage-card">
+        <div class="stage-badge serif">Build your own set</div>
+        <div class="stage-step-tag" id="stageTag">Step 1 · Your table</div>
+        <div class="set-pill" id="setPill"></div>
+
+        <svg id="stageSvg" viewBox="0 0 900 620" role="img" aria-label="Live preview of your custom dining furniture">
+          <defs>
+            <linearGradient id="topSheen" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffffff" stop-opacity=".18"/>
+              <stop offset=".55" stop-color="#ffffff" stop-opacity=".05"/>
+              <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+            </linearGradient>
+            <radialGradient id="wallGlow" cx="50%" cy="36%" r="78%">
+              <stop offset="0" stop-color="#fffdf4" stop-opacity=".9"/>
+              <stop offset="1" stop-color="#fffdf4" stop-opacity="0"/>
+            </radialGradient>
+            <pattern id="weave" width="8" height="8" patternUnits="userSpaceOnUse">
+              <path d="M0,2 H8 M0,6 H8" stroke="rgba(0,0,0,.10)" stroke-width="1.1"/>
+              <path d="M2,0 V8 M6,0 V8" stroke="rgba(255,255,255,.14)" stroke-width="1.1"/>
+            </pattern>
+            <g id="dynDefs"></g>
+
+            <!-- turned leg unit -->
+            <g id="legTurned">
+              <rect class="tw" x="-12" y="0" width="24" height="9" rx="2"/>
+              <ellipse class="tw" cx="0" cy="16" rx="12" ry="9"/>
+              <rect class="tw" x="-6" y="24" width="12" height="16"/>
+              <path class="tw" d="M-13,40 Q-17,70 -7,96 L7,96 Q17,70 13,40 Z"/>
+              <path class="tgrain" d="M-13,40 Q-17,70 -7,96 L7,96 Q17,70 13,40 Z"/>
+              <ellipse class="tw" cx="0" cy="101" rx="10" ry="5"/>
+              <path class="tw" d="M-9,105 L9,105 L5,182 L-5,182 Z"/>
+              <path class="tgrain" d="M-9,105 L9,105 L5,182 L-5,182 Z"/>
+            </g>
+
+            <!-- pedestal unit (double pedestal) -->
+            <g id="pedUnit">
+              <rect class="tw" x="-34" y="0" width="68" height="10" rx="3"/>
+              <path class="tw" d="M-22,10 Q-30,44 -16,72 Q-11,86 -14,102 L14,102 Q11,86 16,72 Q30,44 22,10 Z"/>
+              <path class="tgrain" d="M-22,10 Q-30,44 -16,72 Q-11,86 -14,102 L14,102 Q11,86 16,72 Q30,44 22,10 Z"/>
+              <rect class="tw" x="-22" y="102" width="44" height="9" rx="3"/>
+              <path class="tw" d="M-16,111 C-46,120 -76,144 -90,172 L-58,178 C-44,152 -22,130 0,122 Z"/>
+              <path class="tw" d="M16,111 C46,120 76,144 90,172 L58,178 C44,152 22,130 0,122 Z"/>
+              <path class="tw" d="M-9,111 C-13,132 -15,152 -15,172 L15,172 C15,152 13,132 9,111 Z"/>
+            </g>
+
+            <!-- chair prototype -->
+            <g id="chairProto">
+              <rect class="cw" x="56" y="18" width="15" height="412" rx="4"/>
+              <rect class="cgrain" x="56" y="18" width="15" height="412" rx="4"/>
+              <rect class="cw" x="169" y="18" width="15" height="412" rx="4"/>
+              <rect class="cgrain" x="169" y="18" width="15" height="412" rx="4"/>
+              <g id="cbFinials" style="display:none">
+                <circle class="cw" cx="63.5" cy="12" r="7"/>
+                <circle class="cw" cx="176.5" cy="12" r="7"/>
+              </g>
+              <g id="cbCrest">
+                <rect class="cw" x="50" y="26" width="140" height="22" rx="9"/>
+                <rect class="cgrain" x="50" y="26" width="140" height="22" rx="9"/>
+              </g>
+              <g id="cb-ladder" class="cback">
+                <rect class="cw" x="71" y="64" width="98" height="15" rx="7"/>
+                <rect class="cw" x="71" y="108" width="98" height="15" rx="7"/>
+                <rect class="cw" x="71" y="152" width="98" height="15" rx="7"/>
+                <rect class="cw" x="71" y="196" width="98" height="15" rx="7"/>
+              </g>
+              <g id="cb-mission" class="cback" style="display:none">
+                <rect class="cw" x="71" y="58" width="98" height="13" rx="3"/>
+                <rect class="cw" x="71" y="214" width="98" height="11" rx="3"/>
+                <rect class="cw" x="77" y="71" width="9" height="143"/>
+                <rect class="cw" x="95" y="71" width="9" height="143"/>
+                <rect class="cw" x="113" y="71" width="9" height="143"/>
+                <rect class="cw" x="131" y="71" width="9" height="143"/>
+                <rect class="cw" x="149" y="71" width="9" height="143"/>
+              </g>
+              <g id="cb-windsor" class="cback" style="display:none">
+                <path class="cwS" d="M46,98 Q120,6 194,98" fill="none" stroke-width="15" stroke-linecap="round"/>
+                <rect class="cw" x="68" y="86" width="5" height="150"/>
+                <rect class="cw" x="85" y="70" width="5" height="166"/>
+                <rect class="cw" x="102" y="58" width="5" height="178"/>
+                <rect class="cw" x="117.5" y="52" width="5" height="184"/>
+                <rect class="cw" x="133" y="58" width="5" height="178"/>
+                <rect class="cw" x="150" y="70" width="5" height="166"/>
+                <rect class="cw" x="167" y="86" width="5" height="150"/>
+              </g>
+              <g id="cb-shaker" class="cback" style="display:none">
+                <rect class="cw" x="71" y="70" width="98" height="12" rx="6"/>
+                <rect class="cw" x="71" y="118" width="98" height="12" rx="6"/>
+                <rect class="cw" x="71" y="166" width="98" height="12" rx="6"/>
+              </g>
+              <g id="cb-bow" class="cback" style="display:none">
+                <path class="cwS" d="M42,236 C38,140 62,66 120,58 C178,66 202,140 198,236" fill="none" stroke-width="14" stroke-linecap="round"/>
+                <rect class="cw" x="84" y="92" width="5" height="144"/>
+                <rect class="cw" x="101" y="92" width="5" height="144"/>
+                <rect class="cw" x="118" y="92" width="5" height="144"/>
+                <rect class="cw" x="135" y="92" width="5" height="144"/>
+                <rect class="cw" x="152" y="92" width="5" height="144"/>
+              </g>
+              <g id="cb-panel" class="cback" style="display:none">
+                <rect class="cw" x="73" y="58" width="94" height="172" rx="12"/>
+                <rect class="cgrain" x="73" y="58" width="94" height="172" rx="12"/>
+                <rect x="82" y="67" width="76" height="154" rx="9" fill="none" stroke="rgba(42,33,26,.25)" stroke-width="2"/>
+              </g>
+              <rect class="cw" x="44" y="266" width="152" height="14" rx="2"/>
+              <rect class="cshade" x="44" y="278" width="152" height="2"/>
+              <g id="seatWood">
+                <path class="cw" d="M28,238 L212,238 L199,272 L41,272 Z"/>
+                <path class="cgrain" d="M28,238 L212,238 L199,272 L41,272 Z"/>
+              </g>
+              <g id="seatFab" style="display:none">
+                <rect class="fab" x="24" y="228" width="192" height="46" rx="17"/>
+                <rect class="fabw" x="24" y="228" width="192" height="46" rx="17" fill="url(#weave)"/>
+                <path class="fabPipe" d="M30,262 H210" fill="none" stroke-width="2"/>
+              </g>
+              <path class="cw" d="M50,272 L66,272 L59,430 L44,430 Z"/>
+              <path class="cgrain" d="M50,272 L66,272 L59,430 L44,430 Z"/>
+              <path class="cw" d="M174,272 L190,272 L196,430 L181,430 Z"/>
+              <path class="cgrain" d="M174,272 L190,272 L196,430 L181,430 Z"/>
+              <rect class="cw" x="56" y="364" width="128" height="9" rx="4"/>
+              <rect class="cshade" x="56" y="274" width="15" height="156"/>
+              <rect class="cshade" x="169" y="274" width="15" height="156"/>
+            </g>
+
+            <!-- bench prototype (finished to match table) -->
+            <g id="benchProto">
+              <g id="benchLegsClassic">
+                <rect class="twd" x="78" y="50" width="8" height="76" rx="2"/>
+                <rect class="twd" x="234" y="50" width="8" height="76" rx="2"/>
+                <path class="tw" d="M36,56 L56,56 L50,150 L42,150 Z"/>
+                <path class="tw" d="M264,56 L284,56 L278,150 L270,150 Z"/>
+              </g>
+              <g id="benchLegsTrestle" style="display:none">
+                <path class="tw" d="M66,56 L106,56 L100,134 L72,134 Z"/>
+                <path class="tw" d="M214,56 L254,56 L248,134 L220,134 Z"/>
+                <rect class="tw" x="96" y="96" width="128" height="12" rx="3"/>
+                <rect class="twd" x="84" y="99" width="14" height="6" rx="2"/>
+                <rect class="twd" x="222" y="99" width="14" height="6" rx="2"/>
+                <rect class="tw" x="58" y="134" width="56" height="16" rx="5"/>
+                <rect class="tw" x="206" y="134" width="56" height="16" rx="5"/>
+              </g>
+              <path class="tw" d="M14,36 L44,8 L276,8 L306,36 Z"/>
+              <path class="sheen" d="M14,36 L44,8 L276,8 L306,36 Z"/>
+              <path class="tgrain" d="M14,36 L44,8 L276,8 L306,36 Z"/>
+              <path class="tw" d="M14,36 H306 V56 H14 Z"/>
+              <path class="bshade" d="M14,36 H306 V56 H14 Z"/>
+            </g>
+          </defs>
+
+          <g id="stageZoom">
+            <!-- studio scene -->
+            <g id="sceneStudio">
+              <rect x="0" y="0" width="900" height="470" fill="#f3ede1"/>
+              <rect x="0" y="0" width="900" height="470" fill="url(#wallGlow)"/>
+              <rect x="0" y="470" width="900" height="150" fill="#e9e0cd"/>
+              <line x1="0" y1="470" x2="900" y2="470" stroke="#ddd1b9" stroke-width="2"/>
+            </g>
+
+            <!-- room scene (review) -->
+            <g id="sceneRoom" style="display:none">
+              <rect x="0" y="0" width="900" height="470" fill="#f1e9da"/>
+              <path d="M56,0 V470 M112,0 V470 M168,0 V470 M224,0 V470 M280,0 V470 M336,0 V470 M392,0 V470 M448,0 V470 M504,0 V470 M560,0 V470 M616,0 V470 M672,0 V470 M728,0 V470 M784,0 V470 M840,0 V470" stroke="#e6dcc6" stroke-width="2.5"/>
+              <rect x="0" y="450" width="900" height="20" fill="#eae0ca"/>
+              <line x1="0" y1="450" x2="900" y2="450" stroke="#dcd0b6" stroke-width="2"/>
+              <rect x="0" y="470" width="900" height="150" fill="#dccfb5"/>
+              <path d="M0,492 H900 M0,516 H900 M0,544 H900 M0,576 H900" stroke="#cfc1a2" stroke-width="1.5"/>
+              <path d="M140,470 V492 M420,470 V492 M700,470 V492 M260,492 V516 M560,492 V516 M70,516 V544 M380,516 V544 M690,516 V544" stroke="#cfc1a2" stroke-width="1.5"/>
+              <ellipse cx="450" cy="540" rx="345" ry="48" fill="#e8dfca" stroke="#d4c5a4" stroke-width="2"/>
+              <ellipse cx="450" cy="540" rx="316" ry="40" fill="none" stroke="#d4c5a4" stroke-width="1.5" stroke-dasharray="2 7"/>
+              <g id="roomFrame">
+                <rect x="92" y="118" width="128" height="160" fill="#f7f1e2" stroke="#8a7a62" stroke-width="6" rx="2"/>
+                <rect x="110" y="138" width="92" height="120" fill="#e3d6bb"/>
+                <circle cx="178" cy="166" r="13" fill="#d9b173"/>
+                <path d="M110,232 Q140,204 162,222 Q186,196 202,216 V258 H110 Z" fill="#bfae8c"/>
+              </g>
+              <g id="roomPlant">
+                <path d="M772,424 C748,392 716,376 686,374 C716,396 736,412 758,428 Z" fill="#6d7a52"/>
+                <path d="M772,424 C796,388 830,374 858,376 C830,396 808,412 786,428 Z" fill="#7c8a5e"/>
+                <path d="M770,426 C760,380 762,344 776,316 C784,350 784,392 778,426 Z" fill="#5d6a45"/>
+                <path d="M774,426 C792,392 814,372 840,362 C822,392 800,414 784,430 Z" fill="#66744d"/>
+                <path d="M770,426 C752,400 728,388 702,388 C726,404 746,418 762,430 Z" fill="#7c8a5e"/>
+                <rect x="742" y="424" width="60" height="12" rx="3" fill="#a3603e"/>
+                <path d="M746,436 L798,436 L790,508 L754,508 Z" fill="#b3714e"/>
+                <path d="M746,436 L798,436 L796,452 L748,452 Z" fill="rgba(0,0,0,.08)"/>
+              </g>
+            </g>
+
+            <ellipse id="stageShadow" cx="450" cy="548" rx="252" ry="20" fill="rgba(42,33,26,.10)"/>
+
+            <g id="furniture">
+              <!-- TABLE -->
+              <g id="tableWrap">
+                <g id="baseLayer">
+                  <g id="base-shaker" class="base-g">
+                    <rect class="twd" x="317" y="352" width="10" height="148" rx="2"/>
+                    <rect class="twd" x="573" y="352" width="10" height="148" rx="2"/>
+                    <path class="tw" d="M260,358 L284,358 L277,540 L267,540 Z"/>
+                    <path class="tgrain" d="M260,358 L284,358 L277,540 L267,540 Z"/>
+                    <path class="tw" d="M616,358 L640,358 L633,540 L623,540 Z"/>
+                    <path class="tgrain" d="M616,358 L640,358 L633,540 L623,540 Z"/>
+                  </g>
+                  <g id="base-turned" class="base-g" style="display:none">
+                    <rect class="twd" x="317" y="352" width="10" height="148" rx="2"/>
+                    <rect class="twd" x="573" y="352" width="10" height="148" rx="2"/>
+                    <use href="#legTurned" x="272" y="358"/>
+                    <use href="#legTurned" x="628" y="358"/>
+                  </g>
+                  <g id="base-mission" class="base-g" style="display:none">
+                    <rect class="twd" x="317" y="352" width="10" height="148" rx="2"/>
+                    <rect class="twd" x="573" y="352" width="10" height="148" rx="2"/>
+                    <rect class="tw" x="263" y="358" width="18" height="182" rx="1"/>
+                    <rect class="tgrain" x="263" y="358" width="18" height="182" rx="1"/>
+                    <rect class="tw" x="619" y="358" width="18" height="182" rx="1"/>
+                    <rect class="tgrain" x="619" y="358" width="18" height="182" rx="1"/>
+                    <path class="tw" d="M281,360 L281,394 L308,360 Z"/>
+                    <path class="tw" d="M619,360 L619,394 L592,360 Z"/>
+                    <rect class="tw" x="281" y="496" width="338" height="12" rx="3"/>
+                    <rect class="twd" x="281" y="506" width="338" height="2"/>
+                  </g>
+                  <g id="base-ped1" class="base-g" style="display:none">
+                    <rect class="tw" x="410" y="356" width="80" height="12" rx="3"/>
+                    <rect class="twd" x="410" y="366" width="80" height="2"/>
+                    <path class="tw" d="M424,368 Q414,402 432,432 Q438,448 434,466 L466,466 Q462,448 468,432 Q486,402 476,368 Z"/>
+                    <path class="tgrain" d="M424,368 Q414,402 432,432 Q438,448 434,466 L466,466 Q462,448 468,432 Q486,402 476,368 Z"/>
+                    <rect class="tw" x="424" y="466" width="52" height="10" rx="3"/>
+                    <path class="tw" d="M432,476 C398,484 360,508 338,534 L376,539 C396,514 422,494 450,487 Z"/>
+                    <path class="tw" d="M468,476 C502,484 540,508 562,534 L524,539 C504,514 478,494 450,487 Z"/>
+                    <path class="tw" d="M440,476 C424,494 412,514 406,534 L438,538 C444,516 452,498 462,482 Z"/>
+                    <path class="tw" d="M460,476 C476,494 488,514 494,534 L462,538 C456,516 448,498 438,482 Z"/>
+                  </g>
+                  <g id="base-ped2" class="base-g" style="display:none">
+                    <use href="#pedUnit" x="336" y="358"/>
+                    <use href="#pedUnit" x="564" y="358"/>
+                    <rect class="tw" x="352" y="470" width="196" height="14" rx="4"/>
+                    <rect class="twd" x="352" y="482" width="196" height="2"/>
+                  </g>
+                  <g id="base-trestle" class="base-g" style="display:none">
+                    <path class="tw" d="M300,358 L360,358 L351,500 L309,500 Z"/>
+                    <path class="tgrain" d="M300,358 L360,358 L351,500 L309,500 Z"/>
+                    <path class="tw" d="M540,358 L600,358 L591,500 L549,500 Z"/>
+                    <path class="tgrain" d="M540,358 L600,358 L591,500 L549,500 Z"/>
+                    <rect class="tw" x="330" y="424" width="240" height="18" rx="4"/>
+                    <rect class="twd" x="300" y="428" width="30" height="10" rx="2"/>
+                    <rect class="twd" x="570" y="428" width="30" height="10" rx="2"/>
+                    <rect class="tw" x="274" y="502" width="112" height="32" rx="9"/>
+                    <rect class="tw" x="514" y="502" width="112" height="32" rx="9"/>
+                  </g>
+                </g>
+                <g id="topLayer">
+                  <g id="top-rect" class="shape-g" data-shape="rect">
+                    <path class="band tw" d="M210,336 H690 V360 H210 Z"/>
+                    <path class="bshade" d="M210,336 H690 V360 H210 Z"/>
+                    <path class="face tw" d="M210,336 L274,256 L626,256 L690,336 Z"/>
+                    <path class="face sheen" d="M210,336 L274,256 L626,256 L690,336 Z"/>
+                    <path class="face tgrain" d="M210,336 L274,256 L626,256 L690,336 Z"/>
+                    <path class="ea ea1" d="M222,348 H678" fill="none"/>
+                    <path class="ea ea2" d="M222,348 H678" fill="none"/>
+                    <g class="seams" style="display:none">
+                      <path d="M416,336 L425,256"/><path d="M484,336 L475,256"/>
+                    </g>
+                  </g>
+                  <g id="top-boat" class="shape-g" data-shape="boat" style="display:none">
+                    <path class="band tw" d="M222,338 Q450,354 678,338 L678,362 Q450,378 222,362 Z"/>
+                    <path class="bshade" d="M222,338 Q450,354 678,338 L678,362 Q450,378 222,362 Z"/>
+                    <path class="face tw" d="M222,338 Q450,354 678,338 L624,258 Q450,244 276,258 Z"/>
+                    <path class="face sheen" d="M222,338 Q450,354 678,338 L624,258 Q450,244 276,258 Z"/>
+                    <path class="face tgrain" d="M222,338 Q450,354 678,338 L624,258 Q450,244 276,258 Z"/>
+                    <path class="ea ea1" d="M250,358 Q450,372 650,358" fill="none"/>
+                    <path class="ea ea2" d="M250,358 Q450,372 650,358" fill="none"/>
+                    <g class="seams" style="display:none">
+                      <path d="M416,351 L424,246"/><path d="M484,351 L476,246"/>
+                    </g>
+                  </g>
+                  <g id="top-racetrack" class="shape-g" data-shape="racetrack" style="display:none">
+                    <path class="band tw" d="M312,278 H588 A92,42 0 0 1 588,362 H312 A92,42 0 0 1 312,278 Z"/>
+                    <path class="bshade" d="M312,278 H588 A92,42 0 0 1 588,362 H312 A92,42 0 0 1 312,278 Z"/>
+                    <path class="face tw" d="M312,256 H588 A92,42 0 0 1 588,340 H312 A92,42 0 0 1 312,256 Z"/>
+                    <path class="face sheen" d="M312,256 H588 A92,42 0 0 1 588,340 H312 A92,42 0 0 1 312,256 Z"/>
+                    <path class="face tgrain" d="M312,256 H588 A92,42 0 0 1 588,340 H312 A92,42 0 0 1 312,256 Z"/>
+                    <path class="ea ea1" d="M270,350 Q312,360 372,360 H528 Q588,360 630,350" fill="none"/>
+                    <path class="ea ea2" d="M270,350 Q312,360 372,360 H528 Q588,360 630,350" fill="none"/>
+                    <g class="seams" style="display:none">
+                      <path d="M416,260 V336"/><path d="M484,260 V336"/>
+                    </g>
+                  </g>
+                  <g id="top-square" class="shape-g" data-shape="square" style="display:none">
+                    <path class="band tw" d="M306,336 H594 V360 H306 Z"/>
+                    <path class="bshade" d="M306,336 H594 V360 H306 Z"/>
+                    <path class="face tw" d="M306,336 L352,256 L548,256 L594,336 Z"/>
+                    <path class="face sheen" d="M306,336 L352,256 L548,256 L594,336 Z"/>
+                    <path class="face tgrain" d="M306,336 L352,256 L548,256 L594,336 Z"/>
+                    <path class="ea ea1" d="M318,348 H582" fill="none"/>
+                    <path class="ea ea2" d="M318,348 H582" fill="none"/>
+                    <g class="seams" style="display:none">
+                      <path d="M416,336 L427,256"/><path d="M484,336 L473,256"/>
+                    </g>
+                  </g>
+                  <g id="top-round" class="shape-g" data-shape="round" style="display:none">
+                    <ellipse class="band tw" cx="450" cy="318" rx="218" ry="58"/>
+                    <ellipse class="bshade" cx="450" cy="318" rx="218" ry="58"/>
+                    <ellipse class="face tw" cx="450" cy="296" rx="218" ry="58"/>
+                    <ellipse class="face sheen" cx="450" cy="296" rx="218" ry="58"/>
+                    <ellipse class="face tgrain" cx="450" cy="296" rx="218" ry="58"/>
+                    <path class="ea ea1" d="M317,364 A218,58 0 0 0 583,364" fill="none"/>
+                    <path class="ea ea2" d="M317,364 A218,58 0 0 0 583,364" fill="none"/>
+                    <g class="seams" style="display:none">
+                      <path d="M416,243 V350"/><path d="M484,243 V350"/>
+                    </g>
+                  </g>
+                  <g id="top-oval" class="shape-g" data-shape="oval" style="display:none">
+                    <ellipse class="band tw" cx="450" cy="318" rx="252" ry="52"/>
+                    <ellipse class="bshade" cx="450" cy="318" rx="252" ry="52"/>
+                    <ellipse class="face tw" cx="450" cy="296" rx="252" ry="52"/>
+                    <ellipse class="face sheen" cx="450" cy="296" rx="252" ry="52"/>
+                    <ellipse class="face tgrain" cx="450" cy="296" rx="252" ry="52"/>
+                    <path class="ea ea1" d="M316,362 A252,52 0 0 0 584,362" fill="none"/>
+                    <path class="ea ea2" d="M316,362 A252,52 0 0 0 584,362" fill="none"/>
+                    <g class="seams" style="display:none">
+                      <path d="M416,247 V346"/><path d="M484,247 V346"/>
+                    </g>
+                  </g>
+                </g>
+              </g>
+
+              <!-- featured chair (step 2) -->
+              <g id="chairWrap" style="display:none" transform="translate(330,98)"><use href="#chairProto"/></g>
+
+              <!-- featured bench (step 3) -->
+              <g id="benchWrap" style="display:none" transform="translate(290,390)"><use href="#benchProto"/></g>
+
+              <!-- set view extras (step 4) -->
+              <g id="setChairs" style="display:none">
+                <g transform="translate(78,325) scale(0.5)"><use href="#chairProto"/></g>
+                <g transform="translate(822,325) scale(-0.5,0.5)"><use href="#chairProto"/></g>
+              </g>
+              <g id="setBench" style="display:none" transform="translate(560,462) scale(0.52)"><use href="#benchProto"/></g>
+            </g>
+          </g>
+        </svg>
+
+        <!-- finish close-up overlay -->
+        <div id="finishMacro" aria-hidden="true">
+          <svg id="macroSvg" viewBox="0 0 900 520" preserveAspectRatio="xMidYMid slice">
+            <rect id="macroFill" x="0" y="0" width="900" height="520"/>
+            <rect id="macroGrain" x="0" y="0" width="900" height="520" opacity=".65"/>
+            <rect x="0" y="0" width="900" height="520" fill="url(#topSheen)"/>
+          </svg>
+          <div class="macro-bar">
+            <div>
+              <div class="nm" id="macroName">Asbury Brown</div>
+              <div class="sp" id="macroSpecies">on Brown Maple · hand-rubbed catalyzed finish</div>
+            </div>
+            <button class="macro-close" id="macroClose">Close close-up</button>
+          </div>
+        </div>
+
+        <div class="stage-foot">
+          <div class="view-chips" role="group" aria-label="Stage views">
+            <button class="chip on" data-view="full" id="chipFull">Full view</button>
+            <button class="chip" data-view="edge" id="chipEdge">Edge detail</button>
+            <button class="chip" data-view="finish" id="chipFinish">Finish close-up</button>
+          </div>
+          <div class="stage-note">Concept render — final build uses photoreal AI-assisted imagery, 3–5 angles per piece</div>
+        </div>
+      </div>
+
+      <!-- edge profile inset -->
+      <div class="edge-inset" id="edgeInset">
+        <svg id="edgeInsetSvg" width="120" height="84" viewBox="0 0 120 84" aria-hidden="true">
+          <g id="ei-eased"><path class="tw" d="M0,26 H84 Q92,26 92,34 V84 H0 Z"/><path class="tgrain" d="M0,26 H84 Q92,26 92,34 V84 H0 Z"/><path d="M2,27 H80" stroke="rgba(255,255,255,.45)" stroke-width="2" fill="none"/></g>
+          <g id="ei-bevel" style="display:none"><path class="tw" d="M0,26 H80 L92,38 V84 H0 Z"/><path class="tgrain" d="M0,26 H80 L92,38 V84 H0 Z"/><path d="M80,26 L92,38" stroke="rgba(255,255,255,.5)" stroke-width="2.5" fill="none"/></g>
+          <g id="ei-bullnose" style="display:none"><path class="tw" d="M0,26 H78 A14,14 0 0 1 92,40 V84 H0 Z"/><path class="tgrain" d="M0,26 H78 A14,14 0 0 1 92,40 V84 H0 Z"/><path d="M78,27 A13,13 0 0 1 91,40" stroke="rgba(255,255,255,.5)" stroke-width="2.5" fill="none"/></g>
+          <g id="ei-chamfer" style="display:none"><path class="tw" d="M0,26 H70 L92,48 V84 H0 Z"/><path class="tgrain" d="M0,26 H70 L92,48 V84 H0 Z"/><path d="M70,26 L92,48" stroke="rgba(255,255,255,.5)" stroke-width="3" fill="none"/></g>
+          <g id="ei-ogee" style="display:none"><path class="tw" d="M0,26 H78 C90,26 82,38 92,46 V84 H0 Z"/><path class="tgrain" d="M0,26 H78 C90,26 82,38 92,46 V84 H0 Z"/><path d="M78,27 C88,27 81,38 90,45" stroke="rgba(255,255,255,.5)" stroke-width="2" fill="none"/></g>
+          <g id="ei-rope" style="display:none"><path class="tw" d="M0,26 H82 Q92,26 92,36 V84 H0 Z"/><path class="tgrain" d="M0,26 H82 Q92,26 92,36 V84 H0 Z"/><circle cx="88" cy="42" r="3.5" fill="rgba(42,33,26,.28)"/><circle cx="88" cy="52" r="3.5" fill="rgba(42,33,26,.28)"/><circle cx="88" cy="62" r="3.5" fill="rgba(42,33,26,.28)"/><circle cx="88" cy="72" r="3.5" fill="rgba(42,33,26,.28)"/></g>
+        </svg>
+        <div>
+          <div class="t1">Edge profile: <span id="edgeInsetName">Eased straight</span></div>
+          <div class="t2" id="edgeInsetDesc">Cross-section view, cut to scale. The edge is hand-shaped on every table — tap “Edge detail” above to see it on your top.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════ PANEL ════════ -->
+    <div class="panel">
+      <style>
+        /* SVG paint helpers + review rows (scoped additions) */
+        .sheen{fill:url(#topSheen)}
+        .bshade{fill:rgba(42,33,26,.16)}
+        .cshade{fill:rgba(42,33,26,.18)}
+        .tgrain,.cgrain{opacity:.55;pointer-events:none}
+        .fabw{opacity:.9;pointer-events:none}
+        .ea{stroke-linecap:round}
+        .seams path{stroke:rgba(42,33,26,.32);stroke-width:1.5;fill:none}
+        #stageZoom{transform-box:view-box;transform-origin:450px 348px}
+        .rev-row{display:flex;justify-content:space-between;gap:16px;font-size:13px;padding:9px 0;border-bottom:1px dashed var(--line)}
+        .rev-row .rl{color:var(--ink2)}
+        .rev-row .rv{font-weight:600;text-align:right}
+      </style>
+
+      <div class="savings">Complete-set savings — 10% off chairs &amp; benches when you build a table + 4 or more chairs</div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab on" data-step="1" role="tab">1 · Table <span class="tick">✓</span></button>
+        <button class="tab" data-step="2" role="tab">2 · Chairs <span class="tick">✓</span></button>
+        <button class="tab" data-step="3" role="tab">3 · Bench <span class="tick">✓</span></button>
+        <button class="tab" data-step="4" role="tab">4 · Review <span class="tick">✓</span></button>
+      </div>
+
+      <!-- ── STEP 1 · TABLE ── -->
+      <section class="step on" id="step1">
+        <div class="sect">
+          <div class="sect-head"><h3>Shape</h3><div class="sel">Selected: <b id="selShape">Rectangle</b></div></div>
+          <div class="pills" id="shapePills">
+            <button class="pill on" data-shape="rect"><span class="shape-glyph g-rect"></span>Rectangle</button>
+            <button class="pill" data-shape="boat"><span class="shape-glyph g-boat"></span>Boat shape</button>
+            <button class="pill" data-shape="racetrack"><span class="shape-glyph g-racetrack"></span>Racetrack</button>
+            <button class="pill" data-shape="square"><span class="shape-glyph g-square"></span>Square</button>
+            <button class="pill" data-shape="round"><span class="shape-glyph g-round"></span>Round</button>
+            <button class="pill" data-shape="oval"><span class="shape-glyph g-oval"></span>Oval</button>
+          </div>
+        </div>
+
+        <div class="sect">
+          <div class="sect-head"><h3>Size</h3><div class="sel" id="selSizeNote">Seats are a guide — every size is built to order</div></div>
+          <div class="pills" id="sizePills"></div>
+          <div class="toggle-row">
+            <div><div class="tt">Add extension leaves</div><div class="ts">Two 12″ self-storing leaves · +$285</div></div>
+            <button class="switch" id="extSwitch" role="switch" aria-checked="false" aria-label="Add extension leaves"></button>
+          </div>
+        </div>
+
+        <div class="sect">
+          <div class="sect-head"><h3>Base</h3><div class="sel">Selected: <b id="selBase">Shaker legs</b></div></div>
+          <div class="pills" id="basePills">
+            <button class="pill on" data-base="shaker">Shaker legs <span class="sub">included</span></button>
+            <button class="pill" data-base="turned">Turned legs <span class="sub">+$165</span></button>
+            <button class="pill" data-base="mission">Mission legs <span class="sub">+$115</span></button>
+            <button class="pill" data-base="ped1">Single pedestal <span class="sub">+$395</span></button>
+            <button class="pill" data-base="ped2">Double pedestal <span class="sub">+$695</span></button>
+            <button class="pill" data-base="trestle">Trestle <span class="sub">+$445</span></button>
+          </div>
+        </div>
+
+        <div class="sect">
+          <div class="sect-head"><h3>Edge profile</h3><div class="sel">Selected: <b id="selEdge">Eased straight</b></div></div>
+          <div class="edges" id="edgeCards">
+            <button class="edge-card on" data-edge="eased">
+              <svg width="64" height="44" viewBox="0 0 64 44"><path d="M0,14 H44 Q49,14 49,19 V44 H0 Z" fill="#b58a5a" stroke="#6d4521" stroke-width="1"/></svg>
+              <div class="en">Eased</div><div class="ep">included</div>
+            </button>
+            <button class="edge-card" data-edge="bevel">
+              <svg width="64" height="44" viewBox="0 0 64 44"><path d="M0,14 H42 L49,21 V44 H0 Z" fill="#b58a5a" stroke="#6d4521" stroke-width="1"/></svg>
+              <div class="en">Bevel</div><div class="ep">included</div>
+            </button>
+            <button class="edge-card" data-edge="bullnose">
+              <svg width="64" height="44" viewBox="0 0 64 44"><path d="M0,14 H41 A8,8 0 0 1 49,22 V44 H0 Z" fill="#b58a5a" stroke="#6d4521" stroke-width="1"/></svg>
+              <div class="en">Bullnose</div><div class="ep">+$45</div>
+            </button>
+            <button class="edge-card" data-edge="chamfer">
+              <svg width="64" height="44" viewBox="0 0 64 44"><path d="M0,14 H37 L49,26 V44 H0 Z" fill="#b58a5a" stroke="#6d4521" stroke-width="1"/></svg>
+              <div class="en">Chamfer</div><div class="ep">+$45</div>
+            </button>
+            <button class="edge-card" data-edge="ogee">
+              <svg width="64" height="44" viewBox="0 0 64 44"><path d="M0,14 H41 C48,14 43,21 49,25 V44 H0 Z" fill="#b58a5a" stroke="#6d4521" stroke-width="1"/></svg>
+              <div class="en">Ogee</div><div class="ep">+$85</div>
+            </button>
+            <button class="edge-card" data-edge="rope">
+              <svg width="64" height="44" viewBox="0 0 64 44"><path d="M0,14 H43 Q49,14 49,20 V44 H0 Z" fill="#b58a5a" stroke="#6d4521" stroke-width="1"/><circle cx="46.5" cy="24" r="2" fill="#6d4521" opacity=".5"/><circle cx="46.5" cy="30" r="2" fill="#6d4521" opacity=".5"/><circle cx="46.5" cy="36" r="2" fill="#6d4521" opacity=".5"/></svg>
+              <div class="en">Rope carved</div><div class="ep">+$135</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="sect">
+          <div class="sect-head"><h3>Wood species</h3><div class="sel">Selected: <b id="selSpecies">Brown Maple</b></div></div>
+          <div class="pills" id="speciesPills">
+            <button class="pill on" data-species="brown-maple">Brown Maple <span class="sub">base price</span></button>
+            <button class="pill" data-species="rustic-hickory">Rustic Hickory <span class="sub">+8%</span></button>
+            <button class="pill" data-species="red-oak">Red Oak <span class="sub">+5%</span></button>
+            <button class="pill" data-species="cherry">Cherry <span class="sub">+22%</span></button>
+            <button class="pill" data-species="walnut">Walnut <span class="sub">+45%</span></button>
+          </div>
+        </div>
+
+        <div class="sect">
+          <div class="sect-head"><h3>Stain: <b id="stainName">Asbury Brown</b></h3><a id="stainDetailLink">See it in detail</a></div>
+          <div class="swatches" id="stainSwatches"></div>
+          <div class="sw-note">Crossed-out stains aren’t offered on this wood — every stain is hand-rubbed and sealed with a catalyzed conversion varnish. <span style="color:var(--olive-d);font-weight:600">● green dot = most popular</span></div>
+        </div>
+
+        <div class="step-nav">
+          <span></span>
+          <button class="btn-next" id="next1">Next: design your chairs →</button>
+        </div>
+      </section>
+
+      <!-- ── STEP 2 · CHAIRS ── -->
+      <section class="step" id="step2">
+        <div class="sect">
+          <div class="sect-head"><h3>Chair style</h3><div class="sel">Selected: <b id="selStyle">Shaker</b></div></div>
+          <div class="styles" id="styleCards">
+            <button class="style-card" data-style="ladder">
+              <svg width="56" height="64" viewBox="0 0 56 64"><g stroke="#6d4521" fill="#b58a5a"><rect x="12" y="4" width="4" height="58"/><rect x="40" y="4" width="4" height="58"/><rect x="10" y="6" width="36" height="5" rx="2"/><rect x="16" y="15" width="24" height="4" rx="2"/><rect x="16" y="24" width="24" height="4" rx="2"/><rect x="16" y="33" width="24" height="4" rx="2"/><path d="M8,42 L48,42 L45,49 L11,49 Z"/><path d="M12,49 L9,62" stroke-width="3" fill="none"/><path d="M44,49 L47,62" stroke-width="3" fill="none"/></g></svg>
+              <div class="sn">Ladder back</div><div class="spr">from $329</div>
+            </button>
+            <button class="style-card" data-style="mission">
+              <svg width="56" height="64" viewBox="0 0 56 64"><g stroke="#6d4521" fill="#b58a5a"><rect x="12" y="4" width="4" height="58"/><rect x="40" y="4" width="4" height="58"/><rect x="10" y="6" width="36" height="5" rx="2"/><rect x="16" y="13" width="24" height="3"/><rect x="16" y="36" width="24" height="3"/><rect x="19" y="16" width="3" height="20"/><rect x="26.5" y="16" width="3" height="20"/><rect x="34" y="16" width="3" height="20"/><path d="M8,42 L48,42 L45,49 L11,49 Z"/><path d="M12,49 L9,62" stroke-width="3" fill="none"/><path d="M44,49 L47,62" stroke-width="3" fill="none"/></g></svg>
+              <div class="sn">Mission slat</div><div class="spr">from $349</div>
+            </button>
+            <button class="style-card" data-style="windsor">
+              <svg width="56" height="64" viewBox="0 0 56 64"><g stroke="#6d4521" fill="#b58a5a"><path d="M10,26 Q28,2 46,26" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M18,14 V40 M23,9.5 V40 M28,8 V40 M33,9.5 V40 M38,14 V40" stroke-width="2" fill="none"/><path d="M8,40 L48,40 L45,47 L11,47 Z"/><path d="M12,47 L9,62" stroke-width="3" fill="none"/><path d="M44,47 L47,62" stroke-width="3" fill="none"/></g></svg>
+              <div class="sn">Windsor spindle</div><div class="spr">from $439</div>
+            </button>
+            <button class="style-card" data-style="shaker">
+              <svg width="56" height="64" viewBox="0 0 56 64"><g stroke="#6d4521" fill="#b58a5a"><circle cx="14" cy="4" r="2.5"/><circle cx="42" cy="4" r="2.5"/><rect x="12" y="5" width="4" height="57"/><rect x="40" y="5" width="4" height="57"/><rect x="16" y="14" width="24" height="3.5" rx="2"/><rect x="16" y="26" width="24" height="3.5" rx="2"/><path d="M8,42 L48,42 L45,49 L11,49 Z"/><path d="M12,49 L9,62" stroke-width="3" fill="none"/><path d="M44,49 L47,62" stroke-width="3" fill="none"/></g></svg>
+              <div class="sn">Shaker</div><div class="spr">from $339</div>
+            </button>
+            <button class="style-card" data-style="bow">
+              <svg width="56" height="64" viewBox="0 0 56 64"><g stroke="#6d4521" fill="#b58a5a"><path d="M12,40 C11,18 18,8 28,7 C38,8 45,18 44,40" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M22,13 V40 M28,11 V40 M34,13 V40" stroke-width="2" fill="none"/><path d="M8,40 L48,40 L45,47 L11,47 Z"/><path d="M12,47 L9,62" stroke-width="3" fill="none"/><path d="M44,47 L47,62" stroke-width="3" fill="none"/></g></svg>
+              <div class="sn">Bow back</div><div class="spr">from $469</div>
+            </button>
+            <button class="style-card" data-style="panel">
+              <svg width="56" height="64" viewBox="0 0 56 64"><g stroke="#6d4521" fill="#b58a5a"><rect x="12" y="4" width="4" height="58"/><rect x="40" y="4" width="4" height="58"/><rect x="10" y="6" width="36" height="5" rx="2"/><rect x="16" y="13" width="24" height="26" rx="4"/><rect x="19" y="16" width="18" height="20" rx="3" fill="none" opacity=".5"/><path d="M8,42 L48,42 L45,49 L11,49 Z"/><path d="M12,49 L9,62" stroke-width="3" fill="none"/><path d="M44,49 L47,62" stroke-width="3" fill="none"/></g></svg>
+              <div class="sn">Raised panel</div><div class="spr">from $395</div>
+            </button>
+          </div>
+          <div class="note-quiet">All 12–15 chair styles will be available in the full build — six shown in this prototype. Every style is compatible with every wood and stain.</div>
+        </div>
+
+        <div class="sect">
+          <div class="sect-head"><h3>Wood &amp; stain</h3><button class="match-btn is-matched" id="matchBtn">✓ Matched to your table</button></div>
+          <div class="pills" id="cSpeciesPills" style="margin-bottom:14px">
+            <button class="pill on" data-species="brown-maple">Brown Maple <span class="sub">base</span></button>
+            <button class="pill" data-species="rustic-hickory">Rustic Hickory <span class="sub">+8%</span></button>
+            <button class="pill" data-species="red-oak">Red Oak <span class="sub">+5%</span></button>
+            <button class="pill" data-species="cherry">Cherry <span class="sub">+22%</span></button>
+            <button class="pill" data-species="walnut">Walnut <span class="sub">+45%</span></button>
+          </div>
+          <div class="sect-head" style="margin-bottom:10px"><div class="sel">Stain: <b id="cStainName">Asbury Brown</b></div><a id="cStainDetailLink">See it in detail</a></div>
+          <div class="swatches" id="cStainSwatches"></div>
+        </div>
+
+        <div class="sect">
+          <div class="sect-head"><h3>Seat</h3><div class="sel">Selected: <b id="selSeat">Wood seat</b></div></div>
+          <div class="pills" id="seatPills">
+            <button class="pill on" data-seat="wood">Sculpted wood seat <span class="sub">included</span></button>
+            <button class="pill" data-seat="fabric">Upholstered fabric seat <span class="sub">+$48 / chair</span></button>
+          </div>
+          <div id="fabricWrap" style="display:none;margin-top:14px">
+            <div class="sect-head" style="margin-bottom:10px"><div class="sel">Fabric: <b id="fabricName">Oatmeal Linen</b></div></div>
+            <div class="swatches" id="fabricSwatches"></div>
+          </div>
+        </div>
+
+        <div class="sect">
+          <div class="sect-head"><h3>How many chairs?</h3><div class="sel" id="qtyHint">4+ unlocks complete-set savings</div></div>
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+            <div class="qty">
+              <button id="qtyMinus" aria-label="Fewer chairs">−</button>
+              <div class="qv" id="qtyVal">4</div>
+              <button id="qtyPlus" aria-label="More chairs">+</button>
+            </div>
+            <div class="note-quiet" style="margin-top:0">Order any quantity — chairs can also be bought individually later, always made to match.</div>
+          </div>
+        </div>
+
+        <div class="step-nav">
+          <button class="btn-back" data-goto="1">← Back to table</button>
+          <button class="btn-next" id="next2">Next: add a bench (optional) →</button>
+        </div>
+      </section>
+
+      <!-- ── STEP 3 · BENCH ── -->
+      <section class="step" id="step3">
+        <div class="sect">
+          <div class="sect-head"><h3>Add a bench?</h3><div class="sel">Tap to select — tap again to remove</div></div>
+          <div class="bench-cards" id="benchCards">
+            <button class="bench-card" data-bench="classic">
+              <svg width="96" height="40" viewBox="0 0 96 40"><g stroke="#6d4521" fill="#b58a5a"><path d="M6,12 L14,5 L82,5 L90,12 Z"/><rect x="6" y="12" width="84" height="6"/><path d="M14,18 L21,18 L19,38 L16,38 Z"/><path d="M75,18 L82,18 L80,38 L77,38 Z"/></g></svg>
+              <div class="bn">Plank bench</div><div class="bp">from $565 · matches your table</div>
+            </button>
+            <button class="bench-card" data-bench="trestle">
+              <svg width="96" height="40" viewBox="0 0 96 40"><g stroke="#6d4521" fill="#b58a5a"><path d="M6,12 L14,5 L82,5 L90,12 Z"/><rect x="6" y="12" width="84" height="6"/><path d="M22,18 L36,18 L33,32 L25,32 Z"/><path d="M60,18 L74,18 L71,32 L63,32 Z"/><rect x="32" y="23" width="32" height="4"/><rect x="20" y="32" width="18" height="4" rx="2"/><rect x="58" y="32" width="18" height="4" rx="2"/></g></svg>
+              <div class="bn">Trestle bench</div><div class="bp">from $645 · matches your table</div>
+            </button>
+          </div>
+          <div class="note-quiet">Benches are sized to your table and finished in the same wood and stain — a favorite for families, and counts toward complete-set savings.</div>
+        </div>
+
+        <div class="step-nav">
+          <button class="btn-back" data-goto="2">← Back to chairs</button>
+          <span style="display:flex;align-items:center;gap:16px">
+            <button class="btn-skip" id="skipBench">Skip — no bench</button>
+            <button class="btn-next" id="next3">Next: review your set →</button>
+          </span>
+        </div>
+      </section>
+
+      <!-- ── STEP 4 · REVIEW ── -->
+      <section class="step" id="step4">
+        <div class="sect">
+          <div class="sect-head"><h3>Your complete set</h3><div class="sel">Shown together in a room setting</div></div>
+          <div id="reviewList"></div>
+          <div class="note-quiet">Built to order in <b>8–10 weeks</b> by Amish craftsmen in Ohio. Delivered blanket-wrapped by a white-glove team — carried in, placed, and zero packaging left behind. Every piece is backed for life.</div>
+        </div>
+        <div class="step-nav">
+          <button class="btn-back" data-goto="3">← Back to bench</button>
+          <button class="btn-next" id="addCart">Add complete set to cart</button>
+        </div>
+      </section>
+
+      <!-- ── YOUR SET SUMMARY ── -->
+      <aside class="summary" id="summary">
+        <h3>Your set</h3>
+        <div class="sum-row" id="sumTable">
+          <div class="sum-thumb" id="sumTableThumb"></div>
+          <div class="sum-body"><div class="n" id="sumTableName"></div><div class="d" id="sumTableDesc"></div></div>
+          <div class="sum-side"><div class="p" id="sumTablePrice"></div><button data-goto="1">Edit</button></div>
+        </div>
+        <div class="sum-row" id="sumChairs">
+          <div class="sum-thumb" id="sumChairsThumb"></div>
+          <div class="sum-body"><div class="n" id="sumChairsName"></div><div class="d" id="sumChairsDesc"></div></div>
+          <div class="sum-side"><div class="p" id="sumChairsPrice"></div><button data-goto="2">Edit</button></div>
+        </div>
+        <div class="sum-row" id="sumBench" style="display:none">
+          <div class="sum-thumb" id="sumBenchThumb"></div>
+          <div class="sum-body"><div class="n" id="sumBenchName"></div><div class="d" id="sumBenchDesc"></div></div>
+          <div class="sum-side"><div class="p" id="sumBenchPrice"></div><button data-goto="3">Edit</button></div>
+        </div>
+        <div class="sum-line save" id="sumSave" style="display:none"><span>Complete-set savings (10%)</span><span id="sumSaveVal"></span></div>
+        <div class="sum-line"><span>Subtotal</span><span id="sumSub"></span></div>
+        <div class="ship-box">
+          <div class="st"><span id="shipLabel"></span></div>
+          <div class="ship-bar"><i id="shipBarFill" style="width:0%"></i></div>
+          <div class="sn" id="shipNote">White-glove delivery: $399 · drops to $249 over $2,500 · free over $5,000</div>
+        </div>
+        <div class="sum-line"><span>Delivery</span><span id="sumShip"></span></div>
+        <div class="sum-line total"><span>Estimated total</span><span class="serif" id="sumTotal"></span></div>
+        <div class="note-quiet" style="margin-top:10px">Estimate · taxes calculated at checkout · pieces may also be purchased individually</div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="foot-inner">
+    <div class="foot-vals">
+      <span><i></i>Amish handcrafted</span>
+      <span><i></i>Made in America</span>
+      <span><i></i>Heirloom quality</span>
+      <span><i></i>Timeless styles</span>
+      <span><i></i>White-glove, zero-waste delivery</span>
+    </div>
+    <div class="foot-credit">Interactive concept prototype by <b>IT-Geeks</b> — placeholder geometry; production build uses AI-assisted photoreal renders, 3–5 angles per piece</div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+/* ════════════ DATA ════════════ */
+const SHAPES={
+  rect:{name:'Rectangle',sizes:[{l:'42″ × 60″',p:1795},{l:'42″ × 72″',p:1995},{l:'48″ × 84″',p:2295}]},
+  boat:{name:'Boat shape',sizes:[{l:'42″ × 66″',p:1995},{l:'44″ × 78″',p:2245},{l:'46″ × 90″',p:2545}]},
+  racetrack:{name:'Racetrack',sizes:[{l:'42″ × 66″',p:2095},{l:'44″ × 78″',p:2345}]},
+  square:{name:'Square',sizes:[{l:'42″ × 42″',p:1695},{l:'48″ × 48″',p:1845},{l:'54″ × 54″',p:1995}]},
+  round:{name:'Round',sizes:[{l:'42″ dia.',p:1645},{l:'48″ dia.',p:1795},{l:'54″ dia.',p:1945},{l:'60″ dia.',p:2145}]},
+  oval:{name:'Oval',sizes:[{l:'42″ × 60″',p:1895},{l:'46″ × 72″',p:2145}]}
+};
+const EXT_PRICE=285;
+const BASES={
+  shaker:{name:'Shaker legs',add:0,shapes:null},
+  turned:{name:'Turned legs',add:165,shapes:null},
+  mission:{name:'Mission legs',add:115,shapes:null},
+  ped1:{name:'Single pedestal',add:395,shapes:['round','square','oval']},
+  ped2:{name:'Double pedestal',add:695,shapes:['rect','boat','racetrack']},
+  trestle:{name:'Trestle',add:445,shapes:['rect','boat','racetrack']}
+};
+const EDGES={
+  eased:{name:'Eased straight',add:0,desc:'Clean square edge, corners gently broken by hand. Our quiet default.'},
+  bevel:{name:'Bevel',add:0,desc:'A crisp 45° plane cut along the top edge — subtle and modern.'},
+  bullnose:{name:'Bullnose',add:45,desc:'Full half-round edge. Soft to the touch, kind to little heads.'},
+  chamfer:{name:'Chamfer',add:45,desc:'A deep, confident 45° cut. A modern-farmhouse favorite.'},
+  ogee:{name:'Ogee',add:85,desc:'The classic S-curve, shaped with a hand plane. Formal and traditional.'},
+  rope:{name:'Rope carved',add:135,desc:'Hand-carved rope detail around the full perimeter. Heirloom statement.'}
+};
+const SPECIES={
+  'brown-maple':{name:'Brown Maple',mult:1.0},
+  'rustic-hickory':{name:'Rustic Hickory',mult:1.08},
+  'red-oak':{name:'Red Oak',mult:1.05},
+  'cherry':{name:'Cherry',mult:1.22},
+  'walnut':{name:'Walnut',mult:1.45}
+};
+const M='brown-maple',H='rustic-hickory',O='red-oak',C='cherry',W='walnut';
+const ALL=[M,H,O,C,W];
+const STAINS=[
+  {id:'natural',name:'Natural',c:['#f0d9a8','#dcc084','#b09058'],sp:ALL,pop:true},
+  {id:'fruitwood',name:'Fruitwood',c:['#e3b87d','#cf9c5a','#a3713a'],sp:ALL},
+  {id:'seely',name:'Seely',c:['#d9a868','#c08a45','#935f2a'],sp:[M,H,O]},
+  {id:'harvest',name:'Golden Harvest',c:['#cf9550','#b67a38','#8a5524'],sp:[M,H,O],pop:true},
+  {id:'michaels',name:"Michael's Cherry",c:['#b97843','#9e5c30','#6f3c1d'],sp:[M,H,O,C]},
+  {id:'washington',name:'Washington Cherry',c:['#a45f38','#8a4a2a','#5e2f18'],sp:[C,M,H],pop:true},
+  {id:'asbury',name:'Asbury Brown',c:['#8a5d3b','#71462a','#4a2c18'],sp:ALL,pop:true},
+  {id:'tobacco',name:'Rich Tobacco',c:['#7a4c2e','#60371f','#3e2212'],sp:[M,H,O]},
+  {id:'cappuccino',name:'Cappuccino',c:['#6b4a33','#523625','#332014'],sp:[M,H,O,W]},
+  {id:'tavern',name:'Tavern',c:['#5c3d2a','#452b1c','#2b1a10'],sp:[M,H]},
+  {id:'earthtone',name:'Earthtone',c:['#9b7a55','#7f5f3e','#53391f'],sp:[M,H,O]},
+  {id:'driftwood',name:'Driftwood',c:['#b3a48d','#95846c','#645741'],sp:[M,H],pop:true},
+  {id:'weathered',name:'Weathered Gray',c:['#a89e8f','#88796a','#5a4f43'],sp:[M,H]},
+  {id:'smoke',name:'Smoke Gray',c:['#8e857a','#6f655a','#47403a'],sp:[M,H,O]},
+  {id:'slate',name:'Slate',c:['#75716b','#565249','#36332e'],sp:[M,H]},
+  {id:'ebony',name:'Ebony',c:['#4a3b31','#35281f','#1c1410'],sp:[M,O,W]},
+  {id:'onyx',name:'Onyx',c:['#3a332e','#272220','#131110'],sp:[M,O]},
+  {id:'antique',name:'Vintage Antique',c:['#c9a061','#ad8244','#7d5a2a'],sp:[M,H]},
+  {id:'boston',name:'Boston',c:['#8a4a3a','#6f3526','#481f14'],sp:[M,C]},
+  {id:'acres',name:'Acres',c:['#96652e','#7c4f1f','#52320f'],sp:[O,H,M]}
+];
+const FABRICS=[
+  {id:'oat',name:'Oatmeal Linen',c:'#d9cfbc'},
+  {id:'flax',name:'Flax',c:'#cdb894'},
+  {id:'sage',name:'Sage',c:'#a9b39a'},
+  {id:'slateb',name:'Slate Blue',c:'#8d9aa6'},
+  {id:'rust',name:'Rust',c:'#b5664a'},
+  {id:'charcoal',name:'Charcoal',c:'#5a5a58'},
+  {id:'olive',name:'Olive',c:'#8a8a5e'},
+  {id:'wheat',name:'Wheat Herringbone',c:'#c9b692'}
+];
+const CHAIRS={
+  ladder:{name:'Ladder back',p:329},
+  mission:{name:'Mission slat',p:349},
+  windsor:{name:'Windsor spindle',p:439},
+  shaker:{name:'Shaker',p:339},
+  bow:{name:'Bow back',p:469},
+  panel:{name:'Raised panel',p:395}
+};
+const FAB_ADD=48;
+const BENCHES={classic:{name:'Plank bench',p:565},trestle:{name:'Trestle bench',p:645}};
+
+/* ════════════ STATE ════════════ */
+const S={shape:'rect',size:1,ext:false,base:'shaker',edge:'eased',species:M,stain:'asbury',
+  cStyle:'shaker',cSpecies:M,cStain:'asbury',seat:'wood',fabric:'oat',qty:4,
+  bench:null,step:1,maxStep:1,view:'full',matched:true};
+
+/* ════════════ HELPERS ════════════ */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const byId=id=>document.getElementById(id);
+const money=n=>'$'+Math.round(n).toLocaleString('en-US');
+const stainById=id=>STAINS.find(s=>s.id===id);
+const stainAvail=(st,sp)=>st.sp.includes(sp);
+const shade=(hex,amt)=>{
+  const n=parseInt(hex.slice(1),16);
+  const r=(n>>16)&255,g=(n>>8)&255,b=n&255;
+  const f=v=>Math.max(0,Math.min(255,Math.round(amt<0?v*(1+amt):v+(255-v)*amt)));
+  return '#'+[f(r),f(g),f(b)].map(v=>v.toString(16).padStart(2,'0')).join('');
+};
+const setAll=(sel,attr,val)=>$$(sel).forEach(el=>el.setAttribute(attr,val));
+let toastT;
+function toast(msg){const t=byId('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2800);}
+
+/* ════════════ DYNAMIC DEFS: stain gradients + species grain ════════════ */
+function buildDefs(){
+  let s='';
+  STAINS.forEach(st=>{
+    s+='<linearGradient id="g-'+st.id+'" x1="0" y1="0" x2="0" y2="1">'
+      +'<stop offset="0" stop-color="'+st.c[0]+'"/>'
+      +'<stop offset="0.5" stop-color="'+st.c[1]+'"/>'
+      +'<stop offset="1" stop-color="'+shade(st.c[0],-0.06)+'"/>'
+      +'</linearGradient>';
+  });
+  s+='<pattern id="grain-brown-maple" width="140" height="26" patternUnits="userSpaceOnUse">'
+    +'<path d="M0,5 q35,2 70,0 t70,0 M0,13 q35,-2 70,0 t70,0 M0,20 q35,2 70,0 t70,0" stroke="rgba(60,38,18,.45)" stroke-width="1" fill="none"/></pattern>';
+  s+='<pattern id="grain-rustic-hickory" width="160" height="34" patternUnits="userSpaceOnUse">'
+    +'<path d="M0,6 q40,4 80,0 t80,0 M0,17 q40,-4 80,0 t80,0 M0,28 q40,4 80,0 t80,0" stroke="rgba(50,30,12,.55)" stroke-width="2" fill="none"/>'
+    +'<ellipse cx="38" cy="17" rx="7" ry="3.5" fill="none" stroke="rgba(50,30,12,.55)" stroke-width="1.6"/>'
+    +'<ellipse cx="38" cy="17" rx="3" ry="1.5" fill="rgba(50,30,12,.5)"/>'
+    +'<ellipse cx="118" cy="8" rx="5" ry="2.5" fill="none" stroke="rgba(50,30,12,.45)" stroke-width="1.4"/></pattern>';
+  s+='<pattern id="grain-red-oak" width="150" height="40" patternUnits="userSpaceOnUse">'
+    +'<path d="M-10,40 Q75,-18 160,40 M-10,52 Q75,-2 160,52 M-10,28 Q75,-30 160,28" stroke="rgba(70,40,16,.45)" stroke-width="1.4" fill="none"/></pattern>';
+  s+='<pattern id="grain-cherry" width="120" height="18" patternUnits="userSpaceOnUse">'
+    +'<path d="M0,4 q30,1.5 60,0 t60,0 M0,9 q30,-1.5 60,0 t60,0 M0,14 q30,1.5 60,0 t60,0" stroke="rgba(70,30,16,.4)" stroke-width=".9" fill="none"/></pattern>';
+  s+='<pattern id="grain-walnut" width="140" height="24" patternUnits="userSpaceOnUse">'
+    +'<path d="M0,4 h140 M0,10 q35,1.5 70,0 t70,0 M0,16 h140 M0,21 q35,-1.5 70,0 t70,0" stroke="rgba(28,16,8,.5)" stroke-width="1.4" fill="none"/></pattern>';
+  byId('dynDefs').innerHTML=s;
+}
+
+/* ════════════ PAINT ════════════ */
+function paint(){
+  const ts=stainById(S.stain),fb=FABRICS.find(f=>f.id===S.fabric);
+  setAll('.tw','fill','url(#g-'+S.stain+')');
+  setAll('.twd','fill',ts.c[2]);
+  setAll('.tgrain','fill','url(#grain-'+S.species+')');
+  setAll('.cw','fill','url(#g-'+S.cStain+')');
+  setAll('.cwS','stroke','url(#g-'+S.cStain+')');
+  setAll('.cgrain','fill','url(#grain-'+S.cSpecies+')');
+  setAll('.fab','fill',fb.c);
+  setAll('.fabPipe','stroke',shade(fb.c,-0.3));
+}
+
+/* ════════════ BUILDERS ════════════ */
+function rebuildSizes(){
+  byId('sizePills').innerHTML=SHAPES[S.shape].sizes.map((sz,i)=>
+    '<button class="pill'+(i===S.size?' on':'')+'" data-size="'+i+'">'+sz.l+' <span class="sub">'+money(sz.p)+'</span></button>'
+  ).join('');
+}
+function rebuildStains(cid,sp,sel){
+  byId(cid).innerHTML=STAINS.map(st=>{
+    const ok=stainAvail(st,sp);
+    const grad='linear-gradient(160deg,'+st.c[0]+','+st.c[1]+' 55%,'+st.c[2]+')';
+    const title=st.name+(ok?'':' — not available in '+SPECIES[sp].name);
+    return '<button class="sw'+(st.id===sel?' on':'')+(ok?'':' off')+'" data-stain="'+st.id+'" style="background:'+grad+'" title="'+title+'" aria-label="'+title+'">'
+      +(st.pop&&ok?'<span class="pop"></span>':'')+'</button>';
+  }).join('');
+}
+function rebuildFabrics(){
+  byId('fabricSwatches').innerHTML=FABRICS.map(f=>
+    '<button class="sw'+(f.id===S.fabric?' on':'')+'" data-fabric="'+f.id+'" style="background:'+f.c+'" title="'+f.name+'" aria-label="'+f.name+'"></button>'
+  ).join('');
+}
+
+/* ════════════ EDGE ACCENT STYLING ════════════ */
+const EA={
+  eased:{a1:{c:'dark',w:1.5,o:.55,dy:0},a2:null},
+  bevel:{a1:{c:'dark',w:1.2,o:.5,dy:-5},a2:{c:'dark',w:1.2,o:.5,dy:4}},
+  bullnose:{a1:{c:'light',w:6,o:.45,dy:0},a2:null},
+  chamfer:{a1:{c:'light',w:5,o:.4,dy:-3},a2:{c:'dark',w:1,o:.5,dy:5}},
+  ogee:{a1:{c:'dark',w:1.4,o:.5,dy:-4},a2:{c:'light',w:1.6,o:.5,dy:3}},
+  rope:{a1:{c:'dark',w:3,o:.5,dy:0,dash:'1 6'},a2:{c:'light',w:2,o:.45,dy:-2,dash:'1 6'}}
+};
+function styleAccents(){
+  const dark=stainById(S.stain).c[2],light='#fff6e3',cfg=EA[S.edge];
+  [['ea1',cfg.a1],['ea2',cfg.a2]].forEach(pair=>{
+    const cls=pair[0],a=pair[1];
+    $$('#topLayer .'+cls).forEach(el=>{
+      if(!a){el.style.display='none';return;}
+      el.style.display='';
+      el.setAttribute('stroke',a.c==='dark'?dark:light);
+      el.setAttribute('stroke-width',a.w);
+      el.setAttribute('opacity',a.o);
+      if(a.dash)el.setAttribute('stroke-dasharray',a.dash);else el.removeAttribute('stroke-dasharray');
+      el.setAttribute('transform','translate(0 '+(a.dy||0)+')');
+    });
+  });
+}
+
+/* ════════════ SYNC: TABLE ════════════ */
+const STANCE={square:'translate(450 0) scale(0.74 1) translate(-450 0)',round:'translate(450 0) scale(0.74 1) translate(-450 0)',oval:'translate(450 0) scale(0.9 1) translate(-450 0)'};
+function syncTable(){
+  $$('.shape-g').forEach(g=>{
+    const on=g.dataset.shape===S.shape;
+    g.style.display=on?'':'none';
+    if(on){
+      if(S.ext)g.setAttribute('transform','translate(450 0) scale(1.05 1) translate(-450 0)');
+      else g.removeAttribute('transform');
+      $('.seams',g).style.display=S.ext?'':'none';
+    }
+  });
+  $$('.base-g').forEach(g=>g.style.display=g.id==='base-'+S.base?'':'none');
+  const bl=byId('baseLayer'),st=STANCE[S.shape];
+  if(st)bl.setAttribute('transform',st);else bl.removeAttribute('transform');
+  styleAccents();
+  ['eased','bevel','bullnose','chamfer','ogee','rope'].forEach(e=>byId('ei-'+e).style.display=e===S.edge?'':'none');
+  byId('edgeInsetName').textContent=EDGES[S.edge].name;
+  byId('edgeInsetDesc').textContent=EDGES[S.edge].desc;
+}
+
+/* ════════════ SYNC: CHAIR + BENCH ════════════ */
+function syncChair(){
+  $$('.cback').forEach(g=>g.style.display=g.id==='cb-'+S.cStyle?'':'none');
+  byId('cbCrest').style.display=(S.cStyle==='windsor'||S.cStyle==='bow')?'none':'';
+  byId('cbFinials').style.display=S.cStyle==='shaker'?'':'none';
+  byId('seatWood').style.display=S.seat==='wood'?'':'none';
+  byId('seatFab').style.display=S.seat==='fabric'?'':'none';
+}
+function syncBench(){
+  byId('benchLegsClassic').style.display=S.bench==='trestle'?'none':'';
+  byId('benchLegsTrestle').style.display=S.bench==='trestle'?'':'none';
+}
+
+/* ════════════ SYNC: SCENE ════════════ */
+const SHADOW={rect:[450,548,252,20],boat:[450,548,248,20],racetrack:[450,548,214,20],square:[450,548,170,20],round:[450,548,178,20],oval:[450,548,220,20]};
+function syncScene(){
+  const show=(id,on)=>byId(id).style.display=on?'':'none';
+  const k=S.step;
+  show('tableWrap',k===1||k===4);
+  show('chairWrap',k===2);
+  show('benchWrap',k===3);
+  show('setChairs',k===4);
+  show('setBench',k===4&&!!S.bench);
+  show('sceneRoom',k===4);
+  show('sceneStudio',k!==4);
+  const tags={1:'Step 1 · Your table',2:'Step 2 · Your chairs',3:'Step 3 · Bench (optional)',4:'Your complete set'};
+  byId('stageTag').textContent=tags[k];
+  const pill=byId('setPill');
+  if(k===4){pill.style.display='block';pill.textContent=S.qty+' chairs in your set · 2 shown'+(S.bench?' · bench included':'');}
+  else pill.style.display='none';
+  let v;
+  if(k===2)v=[450,536,128,14];
+  else if(k===3)v=[450,548,178,16];
+  else v=SHADOW[S.shape];
+  const sh=byId('stageShadow');
+  sh.setAttribute('cx',v[0]);sh.setAttribute('cy',v[1]);sh.setAttribute('rx',v[2]);sh.setAttribute('ry',v[3]);
+  byId('chipEdge').style.display=k===1?'':'none';
+  if(k!==1&&S.view==='edge')S.view='full';
+  applyView();
+}
+function applyView(){
+  byId('stageZoom').style.transform=S.view==='edge'?'scale(2.6)':'none';
+  byId('chipFull').classList.toggle('on',S.view==='full');
+  byId('chipEdge').classList.toggle('on',S.view==='edge');
+}
+function openMacro(ctx){
+  const st=stainById(ctx==='chair'?S.cStain:S.stain);
+  const sp=ctx==='chair'?S.cSpecies:S.species;
+  byId('macroFill').setAttribute('fill','url(#g-'+st.id+')');
+  byId('macroGrain').setAttribute('fill','url(#grain-'+sp+')');
+  byId('macroName').textContent=st.name;
+  byId('macroSpecies').textContent='on '+SPECIES[sp].name+' · hand-rubbed catalyzed finish';
+  byId('finishMacro').classList.add('show');
+}
+
+/* ════════════ SYNC: PANEL ════════════ */
+function syncPanel(){
+  $$('.tab').forEach(t=>{
+    const k=+t.dataset.step;
+    t.classList.toggle('on',k===S.step);
+    t.classList.toggle('done',k<Math.max(S.step,S.maxStep));
+  });
+  const cur=$('.step.on'),want=byId('step'+S.step);
+  if(cur!==want){if(cur)cur.classList.remove('on');want.classList.add('on');}
+
+  $$('#shapePills .pill').forEach(p=>p.classList.toggle('on',p.dataset.shape===S.shape));
+  byId('selShape').textContent=SHAPES[S.shape].name;
+  $$('#sizePills .pill').forEach(p=>p.classList.toggle('on',+p.dataset.size===S.size));
+  const sw=byId('extSwitch');
+  sw.classList.toggle('on',S.ext);sw.setAttribute('aria-checked',S.ext);
+  $$('#basePills .pill').forEach(p=>{
+    const b=BASES[p.dataset.base],ok=!b.shapes||b.shapes.includes(S.shape);
+    p.classList.toggle('off',!ok);
+    p.classList.toggle('on',p.dataset.base===S.base);
+  });
+  byId('selBase').textContent=BASES[S.base].name;
+  $$('#edgeCards .edge-card').forEach(c=>c.classList.toggle('on',c.dataset.edge===S.edge));
+  byId('selEdge').textContent=EDGES[S.edge].name;
+  $$('#speciesPills .pill').forEach(p=>p.classList.toggle('on',p.dataset.species===S.species));
+  byId('selSpecies').textContent=SPECIES[S.species].name;
+  byId('stainName').textContent=stainById(S.stain).name;
+
+  $$('#styleCards .style-card').forEach(c=>c.classList.toggle('on',c.dataset.style===S.cStyle));
+  byId('selStyle').textContent=CHAIRS[S.cStyle].name;
+  $$('#cSpeciesPills .pill').forEach(p=>p.classList.toggle('on',p.dataset.species===S.cSpecies));
+  byId('cStainName').textContent=stainById(S.cStain).name;
+  const mb=byId('matchBtn');
+  mb.classList.toggle('is-matched',S.matched);
+  mb.textContent=S.matched?'✓ Matched to your table':'Match my table finish';
+  $$('#seatPills .pill').forEach(p=>p.classList.toggle('on',p.dataset.seat===S.seat));
+  byId('selSeat').textContent=S.seat==='wood'?'Wood seat':'Fabric seat';
+  byId('fabricWrap').style.display=S.seat==='fabric'?'':'none';
+  $$('#fabricSwatches .sw').forEach(w=>w.classList.toggle('on',w.dataset.fabric===S.fabric));
+  byId('fabricName').textContent=FABRICS.find(f=>f.id===S.fabric).name;
+  byId('qtyVal').textContent=S.qty;
+  byId('qtyHint').textContent=S.qty>=4?'✓ Complete-set savings active':'4+ unlocks complete-set savings';
+  $$('#benchCards .bench-card').forEach(c=>c.classList.toggle('on',c.dataset.bench===S.bench));
+  if(S.step===4)buildReview();
+}
+function buildReview(){
+  const sz=SHAPES[S.shape].sizes[S.size];
+  const rows=[
+    ['Table',SHAPES[S.shape].name+' · '+sz.l+(S.ext?' + two 12″ leaves':'')],
+    ['Base & edge',BASES[S.base].name+' · '+EDGES[S.edge].name+' edge'],
+    ['Table finish',SPECIES[S.species].name+' · '+stainById(S.stain).name],
+    ['Chairs',S.qty+' × '+CHAIRS[S.cStyle].name],
+    ['Chair finish',SPECIES[S.cSpecies].name+' · '+stainById(S.cStain).name+(S.matched?' (matched)':'')],
+    ['Seat',S.seat==='wood'?'Sculpted wood':'Upholstered · '+FABRICS.find(f=>f.id===S.fabric).name],
+    ['Bench',S.bench?BENCHES[S.bench].name+' · matched to table':'None']
+  ];
+  byId('reviewList').innerHTML=rows.map(r=>'<div class="rev-row"><span class="rl">'+r[0]+'</span><span class="rv">'+r[1]+'</span></div>').join('');
+}
+
+/* ════════════ PRICING + SUMMARY ════════════ */
+function prices(){
+  const sz=SHAPES[S.shape].sizes[S.size];
+  const tm=SPECIES[S.species].mult,cm=SPECIES[S.cSpecies].mult;
+  const table=Math.round((sz.p+(S.ext?EXT_PRICE:0)+BASES[S.base].add+EDGES[S.edge].add)*tm);
+  const unit=Math.round(CHAIRS[S.cStyle].p*cm)+(S.seat==='fabric'?FAB_ADD:0);
+  const chairs=unit*S.qty;
+  const bench=S.bench?Math.round(BENCHES[S.bench].p*tm):0;
+  const save=S.qty>=4?Math.round(0.10*(chairs+bench)):0;
+  const sub=table+chairs+bench-save;
+  const ship=sub<2500?399:(sub<5000?249:0);
+  return{table:table,unit:unit,chairs:chairs,bench:bench,save:save,sub:sub,ship:ship,total:sub+ship};
+}
+function thumbGrad(st){return 'linear-gradient(135deg,'+st.c[0]+','+st.c[1]+' 55%,'+st.c[2]+')';}
+function syncSummary(){
+  const P=prices(),sz=SHAPES[S.shape].sizes[S.size];
+  const ts=stainById(S.stain),cs=stainById(S.cStain);
+  byId('sumTableThumb').style.background=thumbGrad(ts);
+  byId('sumTableName').textContent=SHAPES[S.shape].name+' table · '+sz.l+(S.ext?' + leaves':'');
+  byId('sumTableDesc').textContent=BASES[S.base].name+' · '+EDGES[S.edge].name+' edge · '+SPECIES[S.species].name+', '+ts.name;
+  byId('sumTablePrice').textContent=money(P.table);
+  byId('sumChairsThumb').style.background=thumbGrad(cs);
+  byId('sumChairsName').textContent=CHAIRS[S.cStyle].name+' chairs × '+S.qty;
+  byId('sumChairsDesc').textContent=SPECIES[S.cSpecies].name+', '+cs.name+' · '+(S.seat==='wood'?'wood seat':FABRICS.find(f=>f.id===S.fabric).name+' seat')+' · '+money(P.unit)+' each';
+  byId('sumChairsPrice').textContent=money(P.chairs);
+  const bRow=byId('sumBench');
+  if(S.bench){
+    bRow.style.display='';
+    byId('sumBenchThumb').style.background=thumbGrad(ts);
+    byId('sumBenchName').textContent=BENCHES[S.bench].name;
+    byId('sumBenchDesc').textContent='Matched to your table · '+SPECIES[S.species].name+', '+ts.name;
+    byId('sumBenchPrice').textContent=money(P.bench);
+  }else bRow.style.display='none';
+  byId('sumSave').style.display=P.save?'':'none';
+  byId('sumSaveVal').textContent='−'+money(P.save);
+  byId('sumSub').textContent=money(P.sub);
+  byId('sumShip').textContent=P.ship===0?'Free white-glove':money(P.ship);
+  byId('shipBarFill').style.width=Math.min(100,Math.round(P.sub/5000*100))+'%';
+  const lbl=byId('shipLabel');
+  if(P.sub>=5000)lbl.innerHTML='<b>Free white-glove delivery unlocked ✓</b>';
+  else if(P.sub>=2500)lbl.innerHTML='<b>'+money(5000-P.sub)+'</b> away from free delivery';
+  else lbl.innerHTML='<b>'+money(2500-P.sub)+'</b> away from reduced $249 delivery';
+  byId('sumTotal').textContent=money(P.total);
+}
+
+function syncAll(){paint();syncTable();syncChair();syncBench();syncScene();syncPanel();syncSummary();}
+function goStep(n){
+  S.step=n;S.maxStep=Math.max(S.maxStep,n);
+  syncAll();
+  if(window.innerWidth<1120)$('.panel').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ════════════ EVENTS ════════════ */
+byId('shapePills').addEventListener('click',e=>{
+  const p=e.target.closest('.pill');if(!p)return;
+  S.shape=p.dataset.shape;
+  S.size=Math.min(S.size,SHAPES[S.shape].sizes.length-1);
+  const b=BASES[S.base];
+  if(b.shapes&&!b.shapes.includes(S.shape)){
+    const old=b.name;S.base='shaker';
+    toast(old+' isn\u2019t available for '+SHAPES[S.shape].name.toLowerCase()+' tables \u2014 switched to Shaker legs');
+  }
+  rebuildSizes();syncAll();
+});
+byId('sizePills').addEventListener('click',e=>{const p=e.target.closest('.pill');if(!p)return;S.size=+p.dataset.size;syncAll();});
+byId('extSwitch').addEventListener('click',()=>{S.ext=!S.ext;syncAll();});
+byId('basePills').addEventListener('click',e=>{const p=e.target.closest('.pill');if(!p||p.classList.contains('off'))return;S.base=p.dataset.base;syncAll();});
+byId('edgeCards').addEventListener('click',e=>{const c=e.target.closest('.edge-card');if(!c)return;S.edge=c.dataset.edge;syncAll();});
+
+function pickSpecies(sp,forChair){
+  const stKey=forChair?'cStain':'stain';
+  if(forChair)S.cSpecies=sp;else S.species=sp;
+  const cur=stainById(S[stKey]);
+  if(!stainAvail(cur,sp)){
+    const first=STAINS.find(x=>stainAvail(x,sp));
+    S[stKey]=first.id;
+    toast(cur.name+' isn\u2019t offered in '+SPECIES[sp].name+' \u2014 switched to '+first.name);
+  }
+}
+byId('speciesPills').addEventListener('click',e=>{
+  const p=e.target.closest('.pill');if(!p)return;
+  pickSpecies(p.dataset.species,false);
+  if(S.matched){S.cSpecies=S.species;S.cStain=S.stain;rebuildStains('cStainSwatches',S.cSpecies,S.cStain);}
+  rebuildStains('stainSwatches',S.species,S.stain);
+  syncAll();
+});
+byId('stainSwatches').addEventListener('click',e=>{
+  const w=e.target.closest('.sw');if(!w||w.classList.contains('off'))return;
+  S.stain=w.dataset.stain;
+  if(S.matched){S.cStain=S.stain;S.cSpecies=S.species;rebuildStains('cStainSwatches',S.cSpecies,S.cStain);}
+  rebuildStains('stainSwatches',S.species,S.stain);
+  syncAll();
+});
+byId('cSpeciesPills').addEventListener('click',e=>{
+  const p=e.target.closest('.pill');if(!p)return;
+  pickSpecies(p.dataset.species,true);
+  S.matched=(S.cSpecies===S.species&&S.cStain===S.stain);
+  rebuildStains('cStainSwatches',S.cSpecies,S.cStain);
+  syncAll();
+});
+byId('cStainSwatches').addEventListener('click',e=>{
+  const w=e.target.closest('.sw');if(!w||w.classList.contains('off'))return;
+  S.cStain=w.dataset.stain;
+  S.matched=(S.cSpecies===S.species&&S.cStain===S.stain);
+  rebuildStains('cStainSwatches',S.cSpecies,S.cStain);
+  syncAll();
+});
+byId('matchBtn').addEventListener('click',()=>{
+  S.cSpecies=S.species;S.cStain=S.stain;S.matched=true;
+  rebuildStains('cStainSwatches',S.cSpecies,S.cStain);
+  syncAll();toast('Chair finish matched to your table');
+});
+byId('styleCards').addEventListener('click',e=>{const c=e.target.closest('.style-card');if(!c)return;S.cStyle=c.dataset.style;syncAll();});
+byId('seatPills').addEventListener('click',e=>{const p=e.target.closest('.pill');if(!p)return;S.seat=p.dataset.seat;syncAll();});
+byId('fabricSwatches').addEventListener('click',e=>{const w=e.target.closest('.sw');if(!w)return;S.fabric=w.dataset.fabric;syncAll();});
+byId('qtyMinus').addEventListener('click',()=>{S.qty=Math.max(1,S.qty-1);syncAll();});
+byId('qtyPlus').addEventListener('click',()=>{S.qty=Math.min(12,S.qty+1);syncAll();});
+byId('benchCards').addEventListener('click',e=>{
+  const c=e.target.closest('.bench-card');if(!c)return;
+  S.bench=(S.bench===c.dataset.bench)?null:c.dataset.bench;
+  syncAll();
+});
+$$('.tab').forEach(t=>t.addEventListener('click',()=>goStep(+t.dataset.step)));
+$$('.btn-back').forEach(b=>b.addEventListener('click',()=>goStep(+b.dataset.goto)));
+$$('#summary [data-goto]').forEach(b=>b.addEventListener('click',()=>goStep(+b.dataset.goto)));
+byId('next1').addEventListener('click',()=>goStep(2));
+byId('next2').addEventListener('click',()=>goStep(3));
+byId('next3').addEventListener('click',()=>goStep(4));
+byId('skipBench').addEventListener('click',()=>{S.bench=null;goStep(4);});
+let cart=0;
+byId('addCart').addEventListener('click',()=>{cart++;byId('cartCount').textContent=cart;toast('Added to cart \u2014 your complete set is saved');});
+byId('cartBtn').addEventListener('click',()=>toast(cart?cart+' set'+(cart>1?'s':'')+' in your cart \u2014 checkout is part of the full build':'Your cart is empty \u2014 design a set to get started'));
+byId('chipFull').addEventListener('click',()=>{S.view='full';applyView();});
+byId('chipEdge').addEventListener('click',()=>{S.view='edge';applyView();});
+byId('chipFinish').addEventListener('click',()=>openMacro(S.step===2?'chair':'table'));
+byId('stainDetailLink').addEventListener('click',()=>openMacro('table'));
+byId('cStainDetailLink').addEventListener('click',()=>openMacro('chair'));
+byId('macroClose').addEventListener('click',()=>byId('finishMacro').classList.remove('show'));
+
+/* ════════════ INIT ════════════ */
+buildDefs();
+rebuildSizes();
+rebuildStains('stainSwatches',S.species,S.stain);
+rebuildStains('cStainSwatches',S.cSpecies,S.cStain);
+rebuildFabrics();
+syncAll();
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Vercel
+.vercel
+
+# Local Claude Code settings
+.claude/
+
+# Dependencies (none yet, but safe)
+node_modules/
